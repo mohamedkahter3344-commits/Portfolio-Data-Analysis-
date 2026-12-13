@@ -421,3 +421,93 @@ a.contact-detail { transition: border-color .2s, transform .2s; }.contact-detail
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   [data-aos] { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* Home hero motion layers: all selectors remain scoped to the hero. */
+.hero-section { isolation: isolate; overflow: hidden; }
+.hero-grid, .hero-bottom { position: relative; z-index: 1; }
+.hero-atmosphere { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-blob { position: absolute; width: clamp(18rem, 38vw, 34rem); aspect-ratio: 1; border-radius: 50%; filter: blur(58px); opacity: .14; will-change: transform; }
+.hero-blob--teal { top: -20%; left: -12%; background: radial-gradient(circle, var(--teal) 0, transparent 68%); }
+.hero-blob--violet { top: 5%; right: -13%; background: radial-gradient(circle, var(--violet) 0, transparent 69%); opacity: .13; }
+.hero-blob--mint { right: 24%; bottom: -47%; width: clamp(15rem, 28vw, 25rem); background: radial-gradient(circle, var(--teal-soft) 0, transparent 70%); opacity: .08; }
+.hero-data-grid { position: absolute; inset: 0; opacity: .11; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(ellipse at 72% 42%, #000 0, transparent 68%); }
+.hero-data-points { position: absolute; inset: 0; }
+.hero-data-points i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--teal-soft); box-shadow: 0 0 12px var(--teal); opacity: .28; animation: hero-point-pulse 4.8s ease-in-out infinite; }
+.hero-data-points i:nth-child(1) { top: 18%; left: 49%; }
+.hero-data-points i:nth-child(2) { top: 31%; right: 13%; animation-delay: -1.3s; }
+.hero-data-points i:nth-child(3) { top: 72%; right: 31%; animation-delay: -2.2s; }
+.hero-data-points i:nth-child(4) { top: 62%; left: 43%; animation-delay: -3.1s; }
+.hero-data-points i:nth-child(5) { top: 40%; left: 7%; animation-delay: -.7s; }
+.hero-data-points i:nth-child(6) { bottom: 13%; left: 68%; animation-delay: -1.8s; }
+@keyframes hero-point-pulse { 0%, 100% { opacity: .18; transform: scale(.72); } 50% { opacity: .76; transform: scale(1.22); } }
+.hero-copy h1 .hero-name-accent { position: relative; display: inline-block; color: transparent; background: linear-gradient(112deg, var(--teal-soft) 4%, var(--teal) 46%, var(--violet-soft) 92%); background-clip: text; -webkit-background-clip: text; }
+.hero-name-sheen { position: absolute; inset: 0; color: transparent; background: linear-gradient(105deg, var(--violet-soft) 3%, var(--teal-soft) 48%, #fff 96%); background-clip: text; -webkit-background-clip: text; pointer-events: none; }
+.hero-role-type { position: relative; display: inline-grid; min-height: 1.35em; align-items: center; }
+.hero-role-reserve, .hero-role-current { grid-area: 1 / 1; white-space: nowrap; }
+.hero-role-reserve { visibility: hidden; }
+.hero-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.hero-typing-cursor { display: inline-block; width: 2px; height: 1em; margin-left: 2px; border-radius: 2px; background: var(--teal); animation: hero-cursor-blink 1s step-end infinite; }
+@keyframes hero-cursor-blink { 50% { opacity: 0; } }
+.hero-portrait-reveal { position: relative; z-index: 1; width: min(71%, 365px); aspect-ratio: 1; }
+.hero-portrait-frame { width: 100%; height: 100%; }
+.hero-portrait-frame img { transform-origin: center; }
+.hero-blob-parallax { position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.hero-ring { position: absolute; width: min(89%, 470px); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 15deg, transparent 0deg, rgba(24,183,165,.12) 40deg, var(--teal-soft) 96deg, transparent 146deg, rgba(120,104,255,.5) 222deg, transparent 304deg, rgba(24,183,165,.44) 344deg, transparent 360deg); mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - .7px)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - .7px)); opacity: .82; }
+.hero-ring-glow { position: absolute; width: 76%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, transparent 43%, color-mix(in srgb, var(--teal) 18%, transparent) 53%, color-mix(in srgb, var(--violet) 11%, transparent) 65%, transparent 74%); filter: blur(17px); opacity: .78; }
+.hero-float-reveal { position: absolute; z-index: 3; }
+.hero-float-parallax { will-change: transform; }
+.hero-skill-card { position: relative; display: flex; align-items: center; gap: 10px; min-width: 148px; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 15px; color: var(--text); background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: var(--shadow); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.hero-skill-card b, .hero-skill-card small { display: block; }
+.hero-skill-card b { font-size: .75rem; }
+.hero-skill-card small { margin-top: 3px; color: var(--muted); font-size: .61rem; }
+.hero-skill-icon { display: grid; flex: 0 0 auto; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--teal-soft); background: color-mix(in srgb, var(--teal) 14%, transparent); }
+.hero-skill-icon--violet { color: var(--violet-soft); background: color-mix(in srgb, var(--violet) 17%, transparent); }
+.hero-float-sql { top: 20%; left: 1%; }
+.hero-float-bi { top: 42%; right: -3%; }
+.hero-float-pipeline { bottom: 16%; left: 0; }
+.hero-float-bi .hero-skill-card { min-width: 154px; }
+.hero-float-pipeline .hero-skill-card { min-width: 172px; }
+.hero-stat-value { display: block; color: var(--teal-soft); font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.hero-actions .button { position: relative; overflow: hidden; isolation: isolate; }
+.hero-actions .button:hover { transform: none; }
+.hero-actions .button::after { position: absolute; z-index: -1; top: -40%; left: -70%; width: 48%; height: 180%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.27), transparent); content: ""; transform: translateX(-120%) skewX(-18deg); transition: transform .7s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.hero-actions .button:hover::after { transform: translateX(420%) skewX(-18deg); }
+.hero-scroll-icon { display: inline-flex; color: var(--teal); }
+.hero-section .scroll-cue svg { animation: none; }
+
+@media (max-width: 1020px) {
+  .hero-ring { width: 82%; }
+  .hero-float-sql { left: 4%; }
+  .hero-float-bi { right: 2%; }
+  .hero-float-pipeline { left: 3%; }
+}
+@media (max-width: 800px) {
+  .hero-blob { opacity: .11; filter: blur(48px); }
+  .hero-blob--mint { display: none; }
+  .hero-data-grid { opacity: .08; background-size: 36px 36px; }
+  .hero-ring { width: 78%; }
+  .hero-portrait-reveal { width: min(66%, 340px); }
+  .hero-float-sql { left: 5%; }
+  .hero-float-bi { right: 3%; }
+  .hero-float-pipeline { left: 4%; }
+}
+@media (max-width: 560px) {
+  .hero-data-grid { opacity: .05; background-size: 32px 32px; }
+  .hero-data-points i:nth-child(2), .hero-data-points i:nth-child(4), .hero-data-points i:nth-child(6) { display: none; }
+  .hero-portrait-reveal { width: 61%; }
+  .hero-float-sql { top: 5%; left: 0; }
+  .hero-float-bi { top: 5%; right: 0; }
+  .hero-float-pipeline { bottom: 5%; left: 0; }
+  .hero-skill-card { min-width: 130px; gap: 7px; padding: 8px 9px; border-radius: 12px; }
+  .hero-float-bi .hero-skill-card { min-width: 138px; }
+  .hero-float-pipeline .hero-skill-card { min-width: 154px; }
+  .hero-skill-icon { width: 30px; height: 30px; }
+  .hero-skill-card b { font-size: .65rem; }
+  .hero-skill-card small { font-size: .54rem; }
+  .hero-stat-value { font-size: 1.03rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-data-points i, .hero-typing-cursor { animation: none !important; }
+  .hero-actions .button::after { transition: none !important; }
+}
