@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
-export function useTypingEffect(roles: readonly string[], reduceMotion: boolean) {
-  const initialRole = roles[0] ?? "";
-  const [displayed, setDisplayed] = useState(initialRole);
+export function useTypingEffect(roles: readonly string[]) {
+  const [displayed, setDisplayed] = useState("");
 
   useEffect(() => {
-    if (reduceMotion || roles.length === 0) {
-      setDisplayed(initialRole);
+    const uniqueRoles = [...new Set(roles)];
+    if (uniqueRoles.length === 0) {
+      setDisplayed("");
       return;
     }
 
@@ -16,13 +16,13 @@ export function useTypingEffect(roles: readonly string[], reduceMotion: boolean)
     let timeoutId = 0;
 
     const tick = () => {
-      const role = roles[roleIndex] ?? initialRole;
+      const role = uniqueRoles[roleIndex] ?? "";
       if (!deleting) {
         characterIndex = Math.min(characterIndex + 1, role.length);
         setDisplayed(role.slice(0, characterIndex));
         if (characterIndex >= role.length) {
           deleting = true;
-          timeoutId = window.setTimeout(tick, 1250);
+          timeoutId = window.setTimeout(tick, 1800);
           return;
         }
       } else {
@@ -30,17 +30,18 @@ export function useTypingEffect(roles: readonly string[], reduceMotion: boolean)
         setDisplayed(role.slice(0, characterIndex));
         if (characterIndex === 0) {
           deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          timeoutId = window.setTimeout(tick, 320);
+          roleIndex = (roleIndex + 1) % uniqueRoles.length;
+          timeoutId = window.setTimeout(tick, 400);
           return;
         }
       }
-      timeoutId = window.setTimeout(tick, deleting ? 42 : 78);
+      timeoutId = window.setTimeout(tick, deleting ? 45 : 80);
     };
 
-    timeoutId = window.setTimeout(tick, 250);
+    setDisplayed("");
+    timeoutId = window.setTimeout(tick, 80);
     return () => window.clearTimeout(timeoutId);
-  }, [initialRole, reduceMotion, roles]);
+  }, [roles]);
 
   return displayed;
 }

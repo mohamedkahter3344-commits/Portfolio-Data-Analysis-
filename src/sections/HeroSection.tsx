@@ -23,7 +23,7 @@ function AnimatedStat({ value, label, reduceMotion }: { value: string; label: st
 export function HeroSection() {
   const portraitRef = useRef<HTMLImageElement | null>(null);
   const reduceMotion = Boolean(useReducedMotion());
-  const typedRole = useTypingEffect(portfolio.roles, reduceMotion);
+  const typedRole = useTypingEffect(portfolio.roles);
   const parallax = useHeroParallax(reduceMotion);
   const blobOneX = useTransform(parallax.x, (value) => value * 0.34);
   const blobOneY = useTransform(parallax.y, (value) => value * 0.34);
@@ -53,7 +53,6 @@ export function HeroSection() {
 
   const firstName = portfolio.name.split(" ")[0];
   const lastName = portfolio.name.split(" ").slice(1).join(" ");
-  const longestRole = portfolio.roles.reduce((longest, role) => role.length > longest.length ? role : longest, "");
   const pointerX = useTransform(parallax.x, (value) => value * 0.72);
   const pointerY = useTransform(parallax.y, (value) => value * 0.72);
 
@@ -76,8 +75,7 @@ export function HeroSection() {
           </HeroReveal>
           <HeroReveal delay={300}>
             <div className="hero-role">
-              <span className="hero-role-type" aria-hidden="true"><span className="hero-role-reserve">{longestRole}</span><span className="hero-role-current">{typedRole}</span>{!reduceMotion && <i className="hero-typing-cursor" />}</span>
-              <span className="role-divider" aria-hidden="true">/</span><span>{portfolio.title}</span>
+              <span className="hero-role-type" aria-hidden="true"><span className="hero-role-current">{typedRole}</span><i className="hero-typing-cursor" /></span>
               <span className="hero-sr-only">{portfolio.roles.join(", ")}</span>
             </div>
           </HeroReveal>
@@ -104,7 +102,8 @@ export function HeroSection() {
 
         <div className="hero-visual" aria-label="Fictional portfolio portrait and data skills">
           <motion.div className="hero-blob-parallax" style={{ x: pointerX, y: pointerY }} aria-hidden="true">
-            <motion.div className="hero-ring" animate={reduceMotion ? undefined : { rotate: 360 }} transition={reduceMotion ? undefined : { duration: 48, ease: "linear", repeat: Infinity }} />
+            <svg className="hero-ring-svg hero-ring-svg--outer" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="47" fill="none" stroke="var(--violet-soft)" strokeWidth="2" strokeDasharray="6 12" strokeOpacity="0.7" /></svg>
+            <svg className="hero-ring-svg hero-ring-svg--inner" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="47" fill="none" stroke="var(--teal-soft)" strokeWidth="2.5" strokeDasharray="12 10" strokeOpacity="0.9" /></svg>
             <div className="hero-ring-glow" />
           </motion.div>
           <div className="hero-portrait-reveal" data-aos="zoom-in" data-aos-duration="900" data-aos-offset="0" data-aos-delay="300">

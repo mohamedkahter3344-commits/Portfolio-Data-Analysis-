@@ -2,7 +2,7 @@ export const portfolio = {
   name: "Rana Mostafa",
   brand: "Rana Mostafa",
   title: "Data Analyst · BI Developer",
-  roles: ["BI Developer", "Data Analyst", "Data Engineer"],
+  roles: ["Data Analyst", "BI Developer", "Data Engineer"],
   location: "Cairo, Egypt",
   email: "rana@example.com",
   phone: "+20 100 000 0000",
